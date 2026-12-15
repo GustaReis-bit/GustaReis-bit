@@ -36,9 +36,6 @@ PROJECTS = [
     dict(repo="Portal-do-Aluno", title="Portal do Aluno", route="/projetos/portal-do-aluno", lang="TypeScript",
          desc=["API REST de rematrícula acadêmica com controle", "de acesso por papéis e documentação interativa."],
          chips=["NestJS", "Supabase", "JWT", "OAuth2"]),
-    dict(repo="Rematricula-API", title="Rematrícula API", route="/projetos/rematricula-api", lang="TypeScript",
-         desc=["Alunos, cursos, disciplinas, turmas e pré-requisitos", "com fluxo de matrícula e autenticação."],
-         chips=["NestJS", "TypeORM", "Postgres", "Swagger"]),
     dict(repo="catalogo-de-produtos", title="Catálogo de Produtos", route="/projetos/catalogo", lang="TypeScript",
          desc=["Busca, filtro por categoria, página de detalhes", "e cadastro validado de novos produtos."],
          chips=["React", "Vite", "Axios", "Tailwind"]),
@@ -48,9 +45,12 @@ PROJECTS = [
     dict(repo="quiz_mobile", title="Quiz Mobile", route="/projetos/quiz-mobile", lang="Dart",
          desc=["Quiz com 10 perguntas sorteadas por partida,", "alternativas embaralhadas e pontuação final."],
          chips=["Flutter", "Dart", "Android", "iOS"]),
-    dict(repo="ping-tool", title="Docker Git Lab", route="/projetos/ping-tool", lang="Dockerfile",
-         desc=["Laboratório de containers: imagem com ping,", "build multi-stage e Nginx via Compose."],
-         chips=["Docker", "Compose", "Nginx"]),
+    dict(repo="payflow", title="PayFlow", route="/projetos/payflow", lang="TypeScript",
+         desc=["Clientes, cobranças e PIX em sandbox, com papéis,", "histórico e página de status ao vivo."],
+         chips=["NestJS", "Prisma", "Redis", "React"]),
+    dict(repo="joui", title="Joui", route="/projetos/joui", lang="JavaScript",
+         desc=["Painel local de segundo cérebro movido", "pelo Claude Code: notas, chat e e-mails."],
+         chips=["Node.js", "Claude Code", "systemd"]),
 ]
 
 STACK = [
@@ -473,6 +473,45 @@ def project(p, d):
     return svg(w, h, f"{p['title']}: {' '.join(p['desc'])}", css, body, defs)
 
 
+FEATURED = dict(
+    repo="Rematricula-API", title="Rematrícula", route="/projetos/rematricula",
+    desc=["O aluno monta a grade do semestre e o sistema confere pré-requisitos,",
+          "vagas, choque de horário e carga horária, com lista de espera.",
+          "A secretaria gerencia períodos, turmas e alunos por um painel."],
+    chips=["NestJS", "TypeORM", "PostgreSQL", "JWT", "Swagger", "React 19", "TanStack Query", "CI"],
+)
+
+
+def featured(d):
+    p, w, h = FEATURED, 900, 250
+    stars = d["repos"].get(p["repo"], {}).get("stargazerCount", 0)
+    css = ".pulse{animation:p 1.8s ease-in-out infinite}@keyframes p{0%,100%{opacity:1}50%{opacity:.3}}"
+    defs = PANEL_DEF + BRAND_DEF + f'<clipPath id="c"><rect width="{w}" height="{h}" rx="18"/></clipPath>'
+    body = (
+        panel(w, h) + f'<g clip-path="url(#c)"><rect width="{w}" height="4" fill="url(#brand)"/></g>'
+        + f'<rect x="26" y="24" width="190" height="26" rx="13" fill="{TEAL}" fill-opacity=".12" stroke="{TEAL}" stroke-opacity=".5"/>'
+        + f'<text x="121" y="42" text-anchor="middle" font-family="{MONO}" font-size="11.5" font-weight="700" fill="#a6f4e4" letter-spacing=".6">★ PROJETO EM DESTAQUE</text>'
+        + f'<text x="{w-26}" y="42" text-anchor="end" font-family="{MONO}" font-size="12" fill="{MUTED}"><tspan fill="{TEAL}" font-weight="700">GET</tspan> {escape(p["route"])}</text>'
+        + f'<text x="26" y="94" font-family="{SANS}" font-size="34" font-weight="800" fill="{TEXT}">{escape(p["title"])}</text>'
+    )
+    for i, line in enumerate(p["desc"]):
+        body += f'<text x="26" y="{124+i*21}" font-family="{SANS}" font-size="15" fill="{MUTED}">{escape(line)}</text>'
+    x = 26
+    for chip in p["chips"]:
+        cw = len(chip) * 7 + 18
+        body += (
+            f'<rect x="{x}" y="196" width="{cw}" height="26" rx="7" fill="#ffffff" fill-opacity=".05" stroke="{LINE}"/>'
+            f'<text x="{x+cw/2}" y="213" text-anchor="middle" font-family="{MONO}" font-size="12" fill="#c4d2ec">{escape(chip)}</text>'
+        )
+        x += cw + 8
+    body += (
+        f'<circle class="pulse" cx="{w-160}" cy="88" r="4.5" fill="{TEAL}"/>'
+        f'<text x="{w-26}" y="93" text-anchor="end" font-family="{MONO}" font-size="12.5" font-weight="700" fill="{TEAL}">site + API no ar</text>'
+        + (f'<text x="{w-26}" y="116" text-anchor="end" font-family="{MONO}" font-size="12.5" fill="{MUTED}">★ {stars}</text>' if stars else "")
+    )
+    return svg(w, h, f"Projeto em destaque, {p['title']}: {' '.join(p['desc'])}", css, body, defs)
+
+
 def shade(hex_color, factor):
     r, g, b = (int(hex_color[i:i + 2], 16) for i in (1, 3, 5))
     return "#%02x%02x%02x" % tuple(min(255, int(c * factor)) for c in (r, g, b))
@@ -612,6 +651,7 @@ def main():
         "btn-email.svg": button(icon("gmail", 16, 18, 40), "E-mail", "manda uma mensagem"),
         "btn-portfolio.svg": button(globe(), "Portfólio", "projetos e contato"),
         "footer.svg": footer(),
+        "featured.svg": featured(data),
     }
     for p in PROJECTS:
         files[f"project-{p['repo']}.svg"] = project(p, data)
