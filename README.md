@@ -29,6 +29,7 @@
 
 <br/><br/>
 
+<a href="https://github.com/GustaReis-bit/adec"><img src="https://raw.githubusercontent.com/GustaReis-bit/GustaReis-bit/output/project-adec.svg" width="49%" alt="ADEC: painel de CI/CD em tempo real"/></a>
 <a href="https://github.com/GustaReis-bit/payflow"><img src="https://raw.githubusercontent.com/GustaReis-bit/GustaReis-bit/output/project-payflow.svg" width="49%" alt="PayFlow"/></a>
 <a href="https://github.com/GustaReis-bit/catalogo-de-produtos"><img src="https://raw.githubusercontent.com/GustaReis-bit/GustaReis-bit/output/project-catalogo-de-produtos.svg" width="49%" alt="Catálogo de Produtos"/></a>
 <a href="https://github.com/GustaReis-bit/Portal-do-Aluno"><img src="https://raw.githubusercontent.com/GustaReis-bit/GustaReis-bit/output/project-Portal-do-Aluno.svg" width="49%" alt="Portal do Aluno"/></a>
