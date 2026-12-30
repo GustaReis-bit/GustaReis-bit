@@ -37,8 +37,8 @@ PROJECTS = [
          desc=["API REST de rematrícula acadêmica com controle", "de acesso por papéis e documentação interativa."],
          chips=["NestJS", "Supabase", "JWT", "OAuth2"]),
     dict(repo="catalogo-de-produtos", title="Catálogo de Produtos", route="/projetos/catalogo", lang="TypeScript",
-         desc=["Busca, filtro por categoria, página de detalhes", "e cadastro validado de novos produtos."],
-         chips=["React", "Vite", "Axios", "Tailwind"]),
+         desc=["Loja com vitrine animada, avaliações, carrinho", "e área de gestão, com API própria em Java."],
+         chips=["React", "Spring Boot", "PostgreSQL"]),
     dict(repo="PortifolioGustavo", title="Portfólio", route="/projetos/portfolio", lang="TypeScript",
          desc=["Meu portfólio responsivo, com habilidades,", "projetos e contato."],
          chips=["React 19", "TypeScript", "Vite", "Tailwind"]),
@@ -49,11 +49,14 @@ PROJECTS = [
          desc=["Painel de CI/CD em tempo real, em grupo. Fiz o front", "em vidro líquido e o mapa de branches em metrô."],
          chips=["FastAPI", "React", "Docker", "Actions"]),
     dict(repo="payflow", title="PayFlow", route="/projetos/payflow", lang="TypeScript",
-         desc=["Clientes, cobranças e PIX em sandbox, com papéis,", "histórico e página de status ao vivo."],
+         desc=["Clientes, cobranças e PIX simulado, com webhooks", "assinados, fila e painel de recebimentos."],
          chips=["NestJS", "Prisma", "Redis", "React"]),
     dict(repo="joui", title="Joui", route="/projetos/joui", lang="JavaScript",
          desc=["Painel local de segundo cérebro movido", "pelo Claude Code: notas, chat e e-mails."],
          chips=["Node.js", "Claude Code", "systemd"]),
+    dict(repo="tabela-de-precos-pdf", title="Tabela de Preços", route="/projetos/tabela-de-precos-pdf", lang="n8n",
+         desc=["Lê preços em PDF com IA, confere com regras", "e gera uma planilha pronta para revisão."],
+         chips=["n8n", "Gemini", "JavaScript", "Excel"]),
 ]
 
 STACK = [
